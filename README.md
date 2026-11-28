@@ -111,6 +111,27 @@ Until they are closed, those older instances can still have stale sidebar state.
 Run `powershell.exe -NoProfile -File .\tests\test-codex-native-window.ps1` for
 the keymap-preservation and nested-workspace regression checks.
 
+### Codex usage in the bar
+
+The centered meter shows weekly Codex allowance remaining when available,
+otherwise the lowest remaining quota. Hover for the percentages and renewal
+times of each reported quota.
+
+Seven equal divisions represent about 14.3% of the weekly allowance per day.
+The cyan marker moves from 100% to 0% remaining over the weekly cycle. It
+updates every 15 seconds and marks 85.7% remaining after 24 hours and 71.4%
+after 48 hours. Hover for the exact pacing target. The marker is hidden if
+the weekly renewal time is unavailable or outside the current cycle.
+
+Hover over **Resets** for available expiry dates and time left. The reset
+count comes from the service even when some expiry dates are unavailable.
+
+The existing status worker reads `account/rateLimits/read` through the locally
+installed Codex CLI about every two minutes. It uses the existing sign-in,
+does not need a separate API key, and never consumes a reset. The ignored
+local cache contains display data only, not credentials or account IDs.
+Missing, failed, or stale reads display `--`.
+
 ## Updating and checking
 
 ```powershell
