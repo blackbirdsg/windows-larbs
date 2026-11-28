@@ -5,6 +5,10 @@ Terminal, PowerShell, and Yazi. The profile keeps its runtime under
 `%LOCALAPPDATA%\larbs-windows`, so the repository can be moved or updated
 without breaking startup or shortcuts.
 
+[![Zebar top bar showing workspaces, open windows, a Codex usage meter with a cyan pacing marker, reset count, and system status](docs/zebar-preview.png)](docs/zebar-preview.png)
+
+*Zebar with the default theme and sample data. Click the screenshot to view it at full size.*
+
 ## What it configures
 
 - GlazeWM workspaces, tiling behavior, launchers, and resilient logon startup.
